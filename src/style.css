@@ -1,0 +1,64 @@
+:root{--ink:#1f3b63;--text:#3a5573;--pink:#ff8fb3;--sky:#4aa3e6}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 8%,rgba(255,255,255,.85),transparent 45%),radial-gradient(circle at 90% 95%,rgba(255,190,215,.55),transparent 50%),linear-gradient(180deg,#a9d6fa 0%,#d6ecff 55%,#fff0f6 100%) fixed;overflow-x:hidden}
+main{position:relative;z-index:2;max-width:560px;min-height:100svh;margin:0 auto;padding:clamp(28px,7vh,64px) 18px 80px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.clouds i{position:fixed;z-index:0;background:#fff;border-radius:999px;filter:blur(18px);opacity:.75}
+.clouds i:nth-child(1){width:260px;height:70px;top:8%;left:-60px}
+.clouds i:nth-child(2){width:200px;height:56px;top:30%;right:-50px}
+.clouds i:nth-child(3){width:300px;height:80px;bottom:10%;left:10%}
+.fx{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.fx span{position:absolute;will-change:transform}
+.stage{position:relative;width:300px;height:340px;margin-bottom:22px}
+.boxsvg{position:absolute;left:50%;bottom:-26px;width:280px;height:280px;margin-left:-140px;overflow:visible;transform-origin:50% 90%;z-index:0;opacity:0}
+.boxsvg.front{z-index:2;filter:drop-shadow(0 6px 6px rgba(20,80,140,.18))}
+#lid{transform-box:fill-box;transform-origin:50% 100%}
+.sp{transform-box:fill-box;transform-origin:center;animation:tw 2.2s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.75)}50%{opacity:1;transform:scale(1.15)}}
+.bear{position:absolute;left:50%;bottom:0;height:330px;width:auto;margin-left:-110px;transform-origin:50% 100%;transform:translateY(0) scale(.38);opacity:0;z-index:1;filter:drop-shadow(0 12px 14px rgba(70,120,170,.25))}
+.open{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;font:600 1.12rem 'Fredoka',sans-serif;color:#fff;background:linear-gradient(180deg,#7cc6f7,#3f93de);border:0;border-radius:999px;padding:16px 38px;cursor:pointer;box-shadow:0 8px 0 #3478b8,0 16px 26px rgba(60,130,200,.4);transition:transform .15s,opacity .4s;animation:ring 2.4s ease-out infinite;text-shadow:0 1px 2px rgba(20,70,130,.35)}
+.open::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);transform:translateX(-120%);animation:shine 3s ease-in-out infinite}
+.gi{flex:none}
+.open:hover{transform:translateY(-2px)}
+.open:active{transform:translateY(6px);box-shadow:0 2px 0 #3478b8;animation:none}
+.open:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.open.hide{opacity:0;pointer-events:none;transform:scale(.8)}
+.glow,.rays{position:absolute;left:50%;border-radius:50%;pointer-events:none;transition:opacity .6s}
+.glow{top:255px;width:440px;height:440px;margin:-220px 0 0 -220px;z-index:-1;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,255,255,.35) 45%,transparent 70%);animation:breathe 3.4s ease-in-out infinite}
+.rays{top:255px;width:700px;height:700px;margin:-350px 0 0 -350px;z-index:-2;background:repeating-conic-gradient(rgba(255,255,255,.6) 0 7deg,transparent 7deg 24deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 66%);mask:radial-gradient(circle,#000 0,transparent 66%);animation:spin 60s linear infinite}
+body.opened .glow,body.opened .rays{opacity:0}
+.ambient{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.ambient b{position:absolute;bottom:-80px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),rgba(255,255,255,.2) 60%);border:1px solid rgba(255,255,255,.8);animation:rise var(--d) linear var(--dl) infinite}
+.ambient i{position:absolute;left:var(--x);top:var(--y);color:#fff;font-style:normal;font-size:var(--s);text-shadow:0 0 8px rgba(120,190,245,.9);animation:star 2.6s ease-in-out var(--dl) infinite}
+@keyframes rise{from{transform:translate(0,0)}to{transform:translate(var(--dx),-115vh)}}
+@keyframes star{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes breathe{0%,100%{transform:scale(.94);opacity:.8}50%{transform:scale(1.06);opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@keyframes ring{0%{box-shadow:0 8px 0 #3478b8,0 16px 26px rgba(60,130,200,.4),0 0 0 0 rgba(74,155,224,.55)}70%,100%{box-shadow:0 8px 0 #3478b8,0 16px 26px rgba(60,130,200,.4),0 0 0 22px rgba(74,155,224,0)}}
+/* letter: handwriting on ruled paper.
+   Every size below is a multiple of the paper's line spacing (--P), so each line of text sits on a ruled line at any screen width. */
+main{container-type:inline-size}
+.card{--s:.20284cqw;--P:calc(var(--s)*18.6);--L:calc(var(--P)*2);--F:calc(var(--s)*29);
+  display:none;position:relative;width:100%;margin-top:10px;text-align:left;border-radius:8px;
+  font-family:'Caveat','Segoe Script','Bradley Hand',cursive;font-weight:600;
+  background:
+    repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--s)*17.8 - 1px),#e4ddd2 calc(var(--s)*17.8 - 1px),#e4ddd2 calc(var(--s)*17.8),transparent calc(var(--s)*17.8),transparent var(--P)) calc(var(--s)*62) 0/calc(var(--s)*378) 100% no-repeat,
+    url(/paper-mid.png) repeat-y center top/100% auto,
+    #fbf8f3;
+  padding:50.51% 13% 29.7% 14%;
+  box-shadow:0 30px 60px -22px rgba(40,70,110,.5),0 4px 12px rgba(40,70,110,.15)}
+.card::before,.card::after{content:"";position:absolute;left:0;right:0;z-index:0;background-size:100% 100%;background-repeat:no-repeat}
+.card::before{top:0;aspect-ratio:493/260;background-image:url(/paper-top.png)}
+.card::after{bottom:0;aspect-ratio:493/180;background-image:url(/paper-bot.png)}
+.card>*{position:relative;z-index:1;opacity:0;animation:in .8s forwards;animation-delay:calc(var(--i)*.6s + .2s)}
+.card.show{display:block;animation:pop .7s cubic-bezier(.34,1.4,.5,1)}
+.card .em{line-height:0}
+.card h2{font-weight:700;font-size:calc(var(--s)*40);line-height:var(--L);top:calc(var(--s)*-3.63);color:#4a3a40;margin:0 0 var(--P)}
+.card p{font-size:var(--F);line-height:var(--L);color:#4a3a40;margin:0 0 var(--P)}
+.card .note{padding:0 0 0 3%;border-left:4px solid #e99ab4;background:linear-gradient(90deg,rgba(255,226,236,.65),transparent 85%);color:#9a3d68;font-weight:700}
+.sig{display:block;margin:0;padding:0;border:0}
+.sig i{display:block;font:700 calc(var(--s)*44)/var(--L) 'Caveat','Segoe Script',cursive;position:relative;top:calc(var(--s)*-4.95);color:#5b86b5}
+@keyframes in{to{opacity:1;transform:none}}
+@keyframes pop{from{transform:scale(.92) translateY(20px)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important;animation-iteration-count:1!important}}
